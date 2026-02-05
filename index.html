@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stella's Digital Business Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&family=Playfair+Display:ital,wght@1,600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --main-color: #d18be5;
+            --bg-soft: #fcfaff;
+            --text-dark: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f3ebf7;
+            /* 기본 텍스트 폰트 */
+            font-family: 'Gaegu', cursive;
+        }
+
+        /* 명함 컨테이너 (90mm x 50mm) */
+        .card {
+            width: 90mm;
+            height: 50mm;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(209, 139, 229, 0.2);
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid rgba(209, 139, 229, 0.1);
+        }
+
+        /* 좌측 영역 (곡선 분할 레이아웃) */
+        .left-panel {
+            width: 40%;
+            background-color: var(--main-color);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            /* 오른쪽을 부드러운 곡선으로 깎음 */
+            clip-path: ellipse(100% 120% at 0% 50%);
+        }
+
+        .name-wrapper {
+            text-align: center;
+        }
+
+        /* 한글 굵고 둥글둥글한 글씨 */
+        .name-ko {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .heart {
+            font-size: 14px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* 영어 필기체 (Stella) */
+        .name-en {
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            margin-top: -5px;
+            color: #fdf2ff;
+        }
+
+        .club-tag {
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 12px;
+            border-radius: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* 우측 영역 */
+        .right-panel {
+            width: 60%;
+            padding: 15px 15px 15px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        /* 학교 정보 (둥글둥글) */
+        .school {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--main-color);
+            margin-bottom: 2px;
+        }
+
+        /* 장래희망 (타이포그래피 스타일) */
+        .job-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 12px;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 11px;
+            color: var(--text-dark);
+        }
+
+        .info-item {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+        }
+
+        .label {
+            font-weight: 700;
+            width: 45px;
+            color: var(--main-color);
+        }
+
+        /* 숫자 강조 (예쁜 폰트) */
+        .number-style {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+
+        /* 키워드 (영어 타이포그래피) */
+        .keyword-area {
+            margin-top: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--main-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 인스타그램 링크 애니메이션 */
+        .insta-link {
+            margin-top: 10px;
+            text-decoration: none;
+            color: #777;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .insta-link:hover {
+            color: var(--main-color);
+            transform: scale(1.05);
+        }
+
+        .insta-link i {
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="left-panel">
+            <div class="name-wrapper">
+                <div class="name-ko">
+                    <span class="heart">♥</span>
+                    이수민
+                    <span class="heart">♥</span>
+                </div>
+                <div class="name-en">Stella</div>
+            </div>
+            <div class="club-tag">Layer7</div>
+        </div>
+
+        <div class="right-panel">
+            <div class="school">선린인터넷고등학교</div>
+            <div class="job-title">White Hacker & Flight Attendant</div>
+            
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="label">MBTI</span>
+                    <span class="number-style">ENFP</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Hobby</span>
+                    <span>피아노 연주, 음악 감상</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Email</span>
+                    <span class="number-style">soomin1822@naver.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Tel</span>
+                    <span class="number-style">010-****-****</span>
+                </div>
+            </div>
+
+            <div class="keyword-area">
+                #kind #bright #wise
+            </div>
+
+            <a href="https://www.instagram.com/i_sxn0" target="_blank" class="insta-link">
+                <i class="fab fa-instagram"></i>
+                <span class="number-style">@i_sxn0</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
